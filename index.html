@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Daimi — Titik 💚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(180deg, #d7f5e3 0%, #ffffff 80%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Banner principal */
+    .banner {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 60, 30, 0.4);
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3em;
+      margin-bottom: 0.3em;
+    }
+
+    .banner p {
+      font-size: 1.3em;
+      letter-spacing: 1px;
+    }
+
+    /* Sección del mensaje */
+    section {
+      padding: 4em 1.5em;
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2em;
+      color: #1b5e20;
+      margin-bottom: 1em;
+    }
+
+    section p {
+      font-size: 1.1em;
+      line-height: 1.8em;
+      color: #444;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    section p.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Galería estilo Masonry */
+    .gallery {
+      column-count: 3;
+      column-gap: 1em;
+      padding: 3em 1em;
+      background-color: #f8fff9;
+    }
+
+    .gallery-item {
+      position: relative;
+      margin-bottom: 1em;
+      overflow: hidden;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    .lightbox.active {
+      display: flex;
+      animation: fadeIn 0.5s ease;
+    }
+
+    /* Despedida */
+    footer {
+      background-color: #e5f7eb;
+      padding: 3em 1em;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3em;
+      color: #2e7d32;
+      animation: fadeIn 2s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @media (max-width: 768px) {
+      .banner h1 { font-size: 2.3em; }
+      .gallery { column-count: 2; }
+    }
+
+    @media (max-width: 500px) {
+      .gallery { column-count: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="banner">
+    <div class="banner-content">
+      <h1>Para Daimi — Mi querida Titik 💚</h1>
+      <p>En tu cumpleaños número 47, celebro el regalo de haberte conocido.</p>
+    </div>
+  </header>
+
+  <section id="mensaje">
+    <h2>Con cariño y gratitud</h2>
+    <p>
+      Hoy, más que un cumpleaños, celebro la vida de alguien muy especial.  
+      Gracias por estos ocho años en los que compartimos risas, silencios, aprendizajes y momentos que quedarán en mí para siempre.  
+      Eres una bendición en todas tus formas — como amiga, pareja y como la persona única que eres.  
+      Ojalá este día te envuelva en alegría, serenidad y amor.  
+      <br><br>
+      Que la vida siga sonriéndote, Titik, porque tú siempre has sabido dar luz incluso en los días grises.
+    </p>
+  </section>
+
+  <section class="gallery">
+    <div class="gallery-item"><img src="./src/img/20241113_142906.jpg" alt=""></div>
+    <div class="gallery-item"><img src="./src/img/20241214_230501.jpg" alt=""></div>
+    <div class="gallery-item"><img src="./src/img/20241215_005721.jpg" alt=""></div>
+    <div class="gallery-item"><img src="./src/img/20241215_005934.jpg" alt=""></div>
+    <div class="gallery-item"><img src="./src/img/IMG-20240916-WA0031.jpg" alt=""></div>
+    <div class="gallery-item"><img src="./src/img/IMG-20240928-WA0007.jpg" alt=""></div>
+    <div class="gallery-item"><img src="./src/img/IMG-20241003-WA0047.jpg" alt=""></div>
+    <div class="gallery-item"><img src="./src/img/IMG-20241003-WA0052.jpg" alt=""></div>
+    <div class="gallery-item"><img src="./src/img/IMG-20241113-WA0006.jpg" alt=""></div>
+    <div class="gallery-item"><img src="./src/img/IMG-20241214-WA0041.jpg" alt=""></div>
+  </section>
+
+  <footer>
+    <p>Con todo mi afecto y un beso al alma...<br>💚 Siempre tuyo,<br><strong>Mi Titi</strong></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="">
+  </div>
+
+  <script>
+    // Animación al hacer scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section p').forEach(p => observer.observe(p));
+
+    // Lightbox funcional
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightbox.classList.add('active');
+        lightboxImg.src = img.src;
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
